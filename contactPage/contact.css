@@ -1,0 +1,176 @@
+/* Header */
+.page-header {
+	padding-top: 1.75rem;
+	padding-bottom: 1.5rem;
+}
+.page-header .pea-logo {
+	width: 260px;
+}
+.page-title {
+	margin-top: 1.25rem;
+	font-size: clamp(1.6rem, 4vw, 2.6rem);
+	font-weight: 700;
+	text-transform: uppercase;
+	line-height: 1.1;
+}
+.page-intro {
+	max-width: 620px;
+	margin: 0.75rem auto 0;
+	font-size: 1.1rem;
+}
+
+/* Cards */
+.contact-card,
+.faq-card {
+	height: 100%;
+	border-radius: var(--pea-radius);
+	padding: 1.75rem 2rem 2rem;
+}
+.contact-card {
+	background: #fff;
+}
+.faq-card {
+	background: var(--pea-black);
+	color: #fff;
+}
+
+.contact-card h2,
+.faq-card h2 {
+	margin: 0 0 1.25rem;
+	font-size: 1.6rem;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+.faq-card h2 {
+	color: var(--pea-green);
+}
+
+/* Form */
+.field label {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-size: 0.9rem;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+.field input,
+.field select,
+.field textarea {
+	width: 100%;
+	padding: 0.7rem 1.1rem;
+	border: 2px solid transparent;
+	border-radius: 1.25rem;
+	background: var(--pea-peach);
+	color: var(--pea-black);
+	font-size: 1rem;
+}
+.field input,
+.field select {
+	border-radius: 999px;
+}
+.field textarea {
+	resize: vertical;
+}
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+	outline: none;
+	border-color: var(--pea-green);
+}
+
+.field small {
+	display: block;
+	margin-top: 0.3rem;
+	font-size: 0.8rem;
+}
+.field .hint {
+	opacity: 0.65;
+}
+.field .error {
+	color: #c0262d;
+	font-weight: 700;
+	display: none;
+}
+
+.success-message {
+	display: none;
+	margin-bottom: 1.25rem;
+	padding: 0.8rem 1.25rem;
+	border-radius: 999px;
+	background: var(--pea-green);
+	color: #fff;
+	font-weight: 700;
+}
+
+.submit-btn {
+	margin-top: 1.5rem;
+	border: 0;
+	border-radius: 999px;
+	padding: 0.75rem 2.5rem;
+	background: var(--pea-black);
+	color: #fff;
+	font-size: 1.05rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	transition: background-color 0.15s;
+}
+.submit-btn:hover {
+	background: var(--pea-green);
+}
+.submit-btn:disabled {
+	opacity: 0.6;
+}
+.submit-btn:focus-visible {
+	outline: 3px solid var(--pea-green);
+	outline-offset: 3px;
+}
+
+/* FAQ */
+.faq-list {
+	--bs-accordion-bg: transparent;
+	--bs-accordion-color: #fff;
+	--bs-accordion-border-color: #2a2a2a;
+	--bs-accordion-border-radius: 1rem;
+	--bs-accordion-inner-border-radius: 1rem;
+	--bs-accordion-btn-color: #fff;
+	--bs-accordion-btn-bg: transparent;
+	--bs-accordion-active-color: var(--pea-green);
+	--bs-accordion-active-bg: transparent;
+	--bs-accordion-btn-focus-box-shadow: 0 0 0 3px var(--pea-green);
+	--bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+	--bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231fbd54' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+}
+.faq-list .accordion-button {
+	font-weight: 700;
+	text-transform: uppercase;
+	font-size: 1rem;
+}
+.faq-list .accordion-body {
+	opacity: 0.85;
+}
+
+/* Footer */
+.pea-footer {
+	background: var(--pea-black);
+	color: #fff;
+	text-align: center;
+	padding: 1.5rem 1.25rem;
+	font-size: 0.95rem;
+}
+.pea-footer p {
+	margin: 0;
+}
+
+@media (max-width: 575.98px) {
+	.contact-card,
+	.faq-card {
+		padding: 1.5rem 1.25rem;
+		border-radius: 1.75rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.submit-btn {
+		transition: none;
+	}
+}

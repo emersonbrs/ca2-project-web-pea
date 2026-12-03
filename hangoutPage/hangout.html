@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hangout – PEA Places to Explore Around</title>
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/home.css" rel="stylesheet">
+  <link href="hangout.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <nav class="navbar navbar-dark navbar-expand-md pea-nav">
+    <div class="container-fluid px-3 px-md-4">
+      <div class="d-flex align-items-center gap-3 order-0">
+        <a class="pea-social" href="https://www.instagram.com/accounts/emailsignup/" target="_blank"
+          rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <a class="pea-social" href="https://www.facebook.com/r.php" target="_blank" rel="noopener noreferrer"
+          aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <path
+              d="M15.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H9.6v3h2.6V21" />
+          </svg>
+        </a>
+      </div>
+
+      <button class="navbar-toggler order-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse order-2 justify-content-end" id="mainNav">
+        <ul class="navbar-nav gap-md-3 gap-lg-4 py-2 py-md-0">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="../foodPage/food.html">Food</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="hangout.html">Hangout</a></li>
+          <li class="nav-item"><a class="nav-link" href="../activitiesPage/activities.html">Activities</a></li>
+          <li class="nav-item"><a class="nav-link" href="../contactPage/contact.html">Contact and FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pea-panel">
+    <div class="container-xxl px-3 px-md-4 pb-5">
+
+      <header class="page-header text-center">
+        <a href="../index.html" class="d-inline-block">
+          <img src="../images/logo.png" class="pea-logo img-fluid" alt="PEA – Places to Explore Around">
+        </a>
+        <h1 class="page-title">10 Affordable Hangouts in Dublin City Centre</h1>
+        <p class="page-intro">Free or close to it, and all within walking distance of each other.</p>
+      </header>
+
+      <!-- Filters (same black panel as Food / Activities) -->
+      <section class="filter-wrapper" aria-label="Filter places">
+        <div class="filter-header">
+          <h2>Find Your Hangout</h2>
+          <div class="search-box">
+            <label for="searchInput" class="visually-hidden">Search places</label>
+            <input type="text" id="searchInput" placeholder="Search places or keywords...">
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"
+                stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-4-4" />
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="filter-controls">
+          <div class="filter-group">
+            <span class="filter-label">Category</span>
+            <div class="category-buttons" id="categoryButtons">
+              <button type="button" class="cat-btn active" data-category="All">All</button>
+              <button type="button" class="cat-btn" data-category="Free">Free</button>
+              <button type="button" class="cat-btn" data-category="Outdoors">Outdoors</button>
+              <button type="button" class="cat-btn" data-category="Indoors">Indoors</button>
+              <button type="button" class="cat-btn" data-category="Music">Music</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-info">
+          <span aria-live="polite">Showing <strong id="visibleCount">0</strong> of <span id="totalCount">0</span>
+            places</span>
+          <button type="button" id="resetFilters" class="reset-btn">Reset filters</button>
+        </div>
+      </section>
+
+      <aside class="hg-note">
+        <p><strong>Heads up:</strong> Dublin Castle and the Chester Beatty Library are reported closed through late
+          2026 (EU Presidency), so they are not listed. Many national museums close on Mondays.</p>
+      </aside>
+
+      <section aria-labelledby="listTitle">
+        <h2 class="hg-section-title" id="listTitle">The list</h2>
+
+        <div class="row g-3 g-md-4">
+
+          <div class="col-12 col-md-6 col-xl-4 place">
+            <article class="hg-card">
+              <h3><span class="hg-num">1</span> St Stephen’s Green</h3>
+              <ul class="tags">
+                <li>Outdoors</li>
+                <li>Free</li>
+              </ul>
+              <p>Dublin’s best-known city park, with a pond, ducks, lawns and plenty of benches. Grab a coffee on
+                Grafton Street and picnic here.</p>
+              <p class="meta">Cost: Free. Open daylight hours daily.</p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-4 place">
+            <article class="hg-card">
+              <h3><span class="hg-num">2</span> Iveagh Gardens</h3>
+              <ul class="tags">
+                <li>Outdoors</li>
+                <li>Free</li>
+              </ul>
+              <p>A quiet Victorian “secret garden” with fountains, a maze and a rosarium, just off Harcourt Street.
+                Usually far less busy than the Green.</p>
+              <p class="meta">Cost: Free. Roughly 8am–4pm Mon–Sat, 10am Sun (varies by season).</p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-4 place">
+            <article class="hg-card">
+              <h3><span class="hg-num">3</span> Merrion Square</h3>
+              <ul class="tags">
+                <li>Outdoors</li>
+                <li>Free</li>
+              </ul>
+              <p>A Georgian park ringed by colourful doors, with sculptures and a statue of Oscar Wilde. Great for
+                reading or people-watching.</p>
+              <p class="meta">Cost: Free. Open daylight hours daily.</p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-4 place">
+            <article class="hg-card">
+              <h3><span class="hg-num">4</span> National Gallery of Ireland</h3>
+              <ul class="tags">
+                <li>Indoors</li>
+                <li>Free</li>
+              </ul>
+              <p>A big collection of European and Irish art, with a café. A good rainy-day option, and free public
+                tours run on set days.</p>
+              <p class="meta">Cost: Free. Check current hours; may close on Mondays.</p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-4 place">
+            <article class="hg-card">
+              <h3><span class="hg-num">5</span> National Museum – Archaeology</h3>
+              <ul class="tags">
+                <li>Indoors</li>
+                <li>Free</li>
+              </ul>
+              <p>Home to Viking and medieval artefacts, gold treasures and the famous bog bodies, all on Kildare
+                Street.</p>
+              <p class="meta">Cost: Free. Tue–Sat 10am–5pm, Sun–Mon 1pm–5pm.</p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-4 place">
+            <article class="hg-card">
+              <h3><span class="hg-num">6</span> National Library of Ireland</h3>
+              <ul class="tags">
+                <li>Indoors</li>
+                <li>Free</li>
+              </ul>
+              <p>Free exhibitions and a quiet café, right next to the museum and gallery on Kildare Street.</p>
+              <p class="meta">Cost: Free. Check current hours.</p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-4 place">
+            <article class="hg-card">
+              <h3><span class="hg-num">7</span> Trinity College Campus</h3>
+              <ul class="tags">
+                <li>Outdoors</li>
+                <li>Free</li>
+              </ul>
+              <p>Walk through Front Square and the cobbled courtyards of Ireland’s oldest university. Only the Book of
+                Kells exhibition has a ticket fee.</p>
+              <p class="meta">Cost: Free to wander. Grounds open to visitors in the daytime.</p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-4 place">
+            <article class="hg-card">
+              <h3><span class="hg-num">8</span> Ha’penny Bridge and the Liffey</h3>
+              <ul class="tags">
+                <li>Outdoors</li>
+                <li>Free</li>
+              </ul>
+              <p>Cross the iconic cast-iron footbridge and stroll the quays. A great spot for photos and sunsets.</p>
+              <p class="meta">Cost: Free. Always open.</p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-4 place">
+            <article class="hg-card">
+              <h3><span class="hg-num">9</span> Grafton Street Buskers</h3>
+              <ul class="tags">
+                <li>Music</li>
+                <li>Free</li>
+              </ul>
+              <p>Dublin’s main pedestrian street is famous for street performers. Tip if you enjoy the show.</p>
+              <p class="meta">Cost: Free. Best late afternoons and weekends.</p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-4 place">
+            <article class="hg-card">
+              <h3><span class="hg-num">10</span> A Trad Session at The Cobblestone</h3>
+              <ul class="tags">
+                <li>Music</li>
+                <li>Pub</li>
+              </ul>
+              <p>A well-known Smithfield pub where traditional Irish music sessions are the main event. No entry fee,
+                so budget just for a drink.</p>
+              <p class="meta">Cost: Price of a pint. Sessions most evenings; check the pub’s schedule.</p>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">🌳</div>
+        <h3>No matching place found</h3>
+        <p>Try another category or different search keywords.</p>
+      </div>
+
+
+    </div>
+  </main>
+
+  <footer class="pea-footer">
+    <p>Opening hours and prices change, so check each venue’s official site before you go.</p>
+  </footer>
+
+  <script src="../js/bootstrap.bundle.min.js"></script>
+  <script src="hangout.js"></script>
+
+</body>
+
+</html>

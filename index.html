@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PEA – Places to Explore Around</title>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/home.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Top bar -->
+  <nav class="navbar navbar-dark navbar-expand-md pea-nav">
+    <div class="container-fluid px-3 px-md-4">
+      <div class="d-flex align-items-center gap-3 order-0">
+        <a class="pea-social" href="https://www.instagram.com/accounts/emailsignup/" target="_blank"
+          rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <a class="pea-social" href="https://www.facebook.com/r.php" target="_blank" rel="noopener noreferrer"
+          aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <path
+              d="M15.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H9.6v3h2.6V21" />
+          </svg>
+        </a>
+      </div>
+
+      <button class="navbar-toggler order-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse order-2 justify-content-end" id="mainNav">
+        <ul class="navbar-nav gap-md-3 gap-lg-4 py-2 py-md-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="foodPage/food.html">Food</a></li>
+          <li class="nav-item"><a class="nav-link" href="hangoutPage/hangout.html">Hangout</a></li>
+          <li class="nav-item"><a class="nav-link" href="activitiesPage/activities.html">Activities</a></li>
+          <li class="nav-item"><a class="nav-link" href="contactPage/contact.html">Contact and FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main panel -->
+  <main class="pea-panel">
+    <div class="container-xxl px-3 px-md-4 pb-5">
+
+      <header class="row align-items-center pea-header">
+        <div class="col-12 col-lg-4 order-lg-2 text-center">
+          <a href="index.html" class="d-inline-block">
+            <img src="images/logo.png" class="pea-logo img-fluid" alt="PEA – Places to Explore Around">
+          </a>
+        </div>
+
+        <div class="col-12 col-lg-4 order-lg-3 d-flex justify-content-center justify-content-lg-end mt-3 mt-lg-0">
+          <div class="dropdown">
+            <button class="pea-location" type="button" id="locationButton" data-bs-toggle="dropdown"
+              aria-expanded="false" aria-haspopup="true">
+              <span class="pea-location-text">
+                <span class="pea-location-label">Location</span>
+                <span class="pea-location-value" id="locationValue">Dublin</span>
+              </span>
+              <span class="pea-location-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 9l7 7 7-7" />
+                </svg>
+              </span>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end pea-menu" id="locationMenu" aria-labelledby="locationButton">
+              <li><button class="dropdown-item active" type="button"
+                  data-area="Dublin"><strong>Dublin</strong><small>Ireland · Temple Bar, Grafton St,
+                    Smithfield</small></button></li>
+              <li><button class="dropdown-item" type="button" data-area="London"><strong>London</strong><small>United
+                    Kingdom · Soho, Camden, Shoreditch</small></button></li>
+              <li><button class="dropdown-item" type="button" data-area="New York"><strong>New York</strong><small>USA ·
+                    Manhattan, Brooklyn, Queens</small></button></li>
+              <li><button class="dropdown-item" type="button" data-area="Paris"><strong>Paris</strong><small>France · Le
+                    Marais, Montmartre, Saint-Germain</small></button></li>
+              <li><button class="dropdown-item" type="button" data-area="Tokyo"><strong>Tokyo</strong><small>Japan ·
+                    Shibuya, Shinjuku, Asakusa</small></button></li>
+              <li><button class="dropdown-item" type="button" data-area="Sydney"><strong>Sydney</strong><small>Australia
+                    · The Rocks, Bondi, Surry Hills</small></button></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- Three destinations -->
+      <section class="row g-3 g-md-4 pea-cards" aria-label="Explore">
+        <div class="col-12 col-md-4">
+          <a href="foodPage/food.html" class="pea-card" data-page="foodPage/food.html" aria-label="Explore food">
+            <img src="images/food.jpg" alt="Hands sharing a fresh salad at a table">
+          </a>
+        </div>
+        <div class="col-12 col-md-4">
+          <a href="hangoutPage/hangout.html" class="pea-card" data-page="hangoutPage/hangout.html"
+            aria-label="Find places to hang out">
+            <img src="images/hangout.jpg" alt="Friends sharing a picnic in a sunny park">
+          </a>
+        </div>
+        <div class="col-12 col-md-4">
+          <a href="activitiesPage/activities.html" class="pea-card" data-page="activitiesPage/activities.html"
+            aria-label="Browse activities">
+            <img src="images/activities.jpg" alt="Smiling water skier splashing across a lake">
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/home.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,320 @@
+/* ---------- Header (same as Food / Activities) ---------- */
+.page-header {
+	padding-top: 1.75rem;
+	padding-bottom: 1.5rem;
+}
+.page-header .pea-logo {
+	width: 260px;
+}
+.page-title {
+	margin-top: 1.25rem;
+	font-size: clamp(1.6rem, 4vw, 2.6rem);
+	font-weight: 700;
+	text-transform: uppercase;
+	line-height: 1.1;
+}
+.page-intro {
+	max-width: 620px;
+	margin: 0.75rem auto 0;
+	font-size: 1.1rem;
+}
+
+/* ---------- Filter panel (black pill style, like the location button) ---------- */
+.filter-wrapper {
+	background: var(--pea-black);
+	color: #fff;
+	border-radius: var(--pea-radius);
+	padding: 1.75rem 2rem;
+	margin-bottom: 2rem;
+}
+
+.filter-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-bottom: 1.25rem;
+}
+.filter-header h2 {
+	margin: 0;
+	font-size: 1.6rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	color: var(--pea-green);
+}
+
+.search-box {
+	position: relative;
+	width: 100%;
+	max-width: 340px;
+}
+.search-box input {
+	width: 100%;
+	padding: 0.7rem 3.5rem 0.7rem 1.25rem;
+	border: 0;
+	border-radius: 999px;
+	font-size: 1rem;
+	background: var(--pea-peach);
+	color: var(--pea-black);
+}
+.search-box input:focus-visible {
+	outline: 3px solid var(--pea-green);
+	outline-offset: 3px;
+}
+.search-icon {
+	position: absolute;
+	right: 0.35rem;
+	top: 50%;
+	transform: translateY(-50%);
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: var(--pea-green);
+	color: #fff;
+	pointer-events: none;
+}
+
+.filter-controls {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	flex-wrap: wrap;
+	gap: 1.25rem;
+	padding-bottom: 1.25rem;
+	border-bottom: 1px solid #2a2a2a;
+}
+.filter-label {
+	display: block;
+	font-size: 0.9rem;
+	text-transform: uppercase;
+	opacity: 0.8;
+	margin-bottom: 0.5rem;
+}
+
+.category-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.cat-btn {
+	padding: 0.45rem 1.1rem;
+	border: 2px solid #fff;
+	background: transparent;
+	color: #fff;
+	border-radius: 999px;
+	font-size: 0.95rem;
+	text-transform: uppercase;
+	transition:
+		background-color 0.15s,
+		color 0.15s,
+		border-color 0.15s;
+}
+.cat-btn:hover {
+	border-color: var(--pea-green);
+	color: var(--pea-green);
+}
+.cat-btn.active {
+	background: var(--pea-green);
+	border-color: var(--pea-green);
+	color: #fff;
+}
+.cat-btn:focus-visible {
+	outline: 3px solid var(--pea-green);
+	outline-offset: 3px;
+}
+
+.price-input-wrapper select {
+	padding: 0.55rem 1.25rem;
+	border: 0;
+	border-radius: 999px;
+	font-size: 0.95rem;
+	background: var(--pea-peach);
+	color: var(--pea-black);
+	cursor: pointer;
+}
+.price-input-wrapper select:focus-visible {
+	outline: 3px solid var(--pea-green);
+	outline-offset: 3px;
+}
+
+.results-info {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 1rem;
+	font-size: 0.95rem;
+}
+.results-info strong {
+	color: var(--pea-green);
+}
+.reset-btn {
+	background: none;
+	border: 0;
+	color: var(--pea-green);
+	text-transform: uppercase;
+	text-decoration: underline;
+	font-size: 0.9rem;
+}
+.reset-btn:hover {
+	color: #fff;
+}
+
+/* ---------- Notes (heads-up + "only Dublin" message) ---------- */
+.hg-note {
+	background: var(--pea-black);
+	color: #fff;
+	border-radius: 1.5rem;
+	padding: 1rem 1.5rem;
+	margin: 1.5rem 0 0;
+}
+.hg-note p {
+	margin: 0;
+}
+.hg-note strong {
+	color: var(--pea-green);
+	text-transform: uppercase;
+}
+.hg-note[hidden] {
+	display: none;
+}
+
+/* ---------- Section title ---------- */
+.hg-section-title {
+	font-size: 1.6rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	margin: 2rem 0 1rem;
+}
+
+/* ---------- Place cards ---------- */
+.hg-card {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	border-radius: 1.75rem;
+	padding: 1.5rem;
+	border: 3px solid transparent;
+	transition:
+		transform 0.2s ease,
+		border-color 0.2s ease;
+}
+.hg-card:hover {
+	transform: translateY(-4px);
+	border-color: var(--pea-green);
+}
+
+.hg-card h3 {
+	font-size: 1.3rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	margin: 0 0 0.6rem;
+}
+.hg-num {
+	display: inline-grid;
+	place-items: center;
+	width: 2.1rem;
+	height: 2.1rem;
+	margin-right: 0.4rem;
+	border-radius: 50%;
+	background: var(--pea-green);
+	color: #fff;
+	font-size: 1rem;
+	vertical-align: middle;
+}
+
+.tags {
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	padding: 0;
+	margin: 0 0 0.9rem;
+}
+.tags li {
+	background: var(--pea-peach);
+	border-radius: 999px;
+	padding: 0.15rem 0.8rem;
+	font-size: 0.8rem;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.hg-card p {
+	margin-bottom: 0.75rem;
+}
+.hg-card .meta {
+	margin: auto 0 0; /* pushes cost/hours to the bottom of the card */
+	padding-top: 0.75rem;
+	border-top: 2px dashed #e9cfb0;
+	font-size: 0.9rem;
+	color: var(--pea-green-dark);
+	font-weight: 700;
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+	text-align: center;
+	padding: 3.5rem 1.25rem;
+	background: var(--pea-black);
+	color: #fff;
+	border-radius: var(--pea-radius);
+}
+.empty-state.hidden {
+	display: none;
+}
+.empty-icon {
+	font-size: 3rem;
+	margin-bottom: 0.75rem;
+}
+.empty-state h3 {
+	text-transform: uppercase;
+	color: var(--pea-green);
+}
+.empty-state p {
+	margin: 0;
+	opacity: 0.8;
+}
+
+/* ---------- Footer ---------- */
+.pea-footer {
+	background: var(--pea-black);
+	color: #fff;
+	text-align: center;
+	padding: 1.5rem 1.25rem;
+	font-size: 0.95rem;
+}
+.pea-footer p {
+	margin: 0;
+}
+
+@media (max-width: 575.98px) {
+	.filter-wrapper {
+		padding: 1.5rem 1.25rem;
+		border-radius: 1.75rem;
+	}
+	.search-box {
+		max-width: 100%;
+	}
+}
+
+@media (max-width: 575.98px) {
+	.hg-card {
+		padding: 1.25rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hg-card,
+	.cat-btn {
+		transition: none;
+	}
+	.hg-card:hover {
+		transform: none;
+	}
+}

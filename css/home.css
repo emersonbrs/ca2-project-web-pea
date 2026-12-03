@@ -1,0 +1,158 @@
+/* PEA homepage – layout and responsiveness come from Bootstrap; this file adds the look. */
+
+:root {
+  --pea-black: #000;
+  --pea-peach: #ffe6c8;
+  --pea-green: #1fbd54;
+  --pea-green-dark: #0d663a;
+  --pea-radius: 2.5rem;                         /* image cards */
+  --pea-panel-radius: clamp(3rem, 8vw, 6rem);
+  --bs-body-font-family: "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background: var(--pea-black);
+  color: var(--pea-black);
+  min-height: 100vh;
+}
+
+/* ---------- Top bar ---------- */
+.pea-nav {
+  background: var(--pea-black);
+  min-height: 70px;
+  padding-bottom: 0.75rem;
+}
+.pea-social {
+  color: #fff;
+  display: inline-flex;
+  transition: opacity .15s;
+}
+.pea-social:hover { opacity: .75; color: #fff; }
+
+.pea-nav .nav-link {
+  color: #fff;
+  font-size: 1.1rem;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+.pea-nav .nav-link:hover,
+.pea-nav .nav-link.active { color: var(--pea-green); }
+
+/* ---------- Peach panel with rounded top corners ---------- */
+.pea-panel {
+  background: var(--pea-peach);
+  border-radius: var(--pea-panel-radius) var(--pea-panel-radius) 0 0;
+  margin-top: 0;
+  min-height: calc(100vh - 70px);
+}
+.pea-header { padding-top: 1.75rem; padding-bottom: 1.5rem; }
+
+/* Empty first column so the logo stays centred while the dropdown sits at the right (lg+) */
+@media (min-width: 992px) {
+  .pea-header::before { content: ""; order: 1; flex: 0 0 33.333333%; }
+}
+
+/* Location dropdown always sits at the right edge, whatever the screen size.
+   An auto left margin beats the centring utility on the parent column. */
+.pea-header .dropdown { margin-left: auto; max-width: 100%; }
+
+.pea-logo { width: 360px; max-width: 80%; height: auto; }
+
+/* ---------- Location dropdown ---------- */
+.pea-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: var(--pea-black);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: .55rem .6rem .55rem 2rem;
+  text-align: left;
+  min-width: 288px;
+  justify-content: space-between;
+}
+.pea-location:focus-visible { outline: 3px solid var(--pea-green); outline-offset: 3px; }
+.pea-location-text { display: flex; flex-direction: column; line-height: 1.1; }
+.pea-location-label { font-size: .95rem; text-transform: uppercase; }
+.pea-location-value {
+  color: var(--pea-green);
+  font-size: 1.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.pea-location-chevron {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--pea-green);
+  color: #fff;
+  flex: none;
+  transition: transform .2s;
+}
+.pea-location[aria-expanded="true"] .pea-location-chevron { transform: rotate(180deg); }
+
+.pea-menu {
+  --bs-dropdown-bg: var(--pea-black);
+  --bs-dropdown-color: #fff;
+  --bs-dropdown-border-width: 0;
+  --bs-dropdown-border-radius: 1.5rem;
+  --bs-dropdown-link-color: #fff;
+  --bs-dropdown-link-hover-bg: #1b1b1b;
+  --bs-dropdown-link-hover-color: var(--pea-green);
+  --bs-dropdown-link-active-bg: var(--pea-green-dark);
+  --bs-dropdown-link-active-color: #fff;
+  min-width: 288px;
+  padding: .6rem;
+  margin-top: .6rem !important;
+}
+.pea-menu .dropdown-item {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1rem;
+  padding: .6rem 1rem;
+  white-space: normal;
+}
+.pea-menu .dropdown-item strong { text-transform: uppercase; font-size: 1.1rem; }
+.pea-menu .dropdown-item small { opacity: .7; font-size: .85rem; }
+
+/* ---------- Image cards ---------- */
+.pea-card {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--pea-radius);
+  aspect-ratio: 16 / 10;                        /* short, wide cards on phones */
+  max-height: 55vh;
+  background: #e9cfb0;
+}
+.pea-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+.pea-card:hover img,
+.pea-card:focus-visible img { transform: scale(1.04); }
+.pea-card:focus-visible { outline: 4px solid var(--pea-green); outline-offset: 4px; }
+
+@media (min-width: 768px) {
+  .pea-card {
+    aspect-ratio: 398 / 560;
+    /* Cap height so cards + header fit on one screen; image crops via object-fit: cover.
+       Raise/lower the 380px to tune (it's roughly nav + header + page padding). */
+    max-height: max(290px, calc(100vh - 330px));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .pea-location { min-width: 0; padding-left: 1.5rem; }
+  .pea-location-value { font-size: 1.5rem; }
+  .pea-menu { min-width: 260px; max-width: calc(100vw - 2rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pea-card img, .pea-location-chevron { transition: none; }
+}

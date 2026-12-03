@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10 Must-Try Casual Eats in Dublin City Centre</title>
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/home.css" rel="stylesheet">
+  <link href="./food.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <nav class="navbar navbar-dark navbar-expand-md pea-nav">
+    <div class="container-fluid px-3 px-md-4">
+      <div class="d-flex align-items-center gap-3 order-0">
+        <a class="pea-social" href="https://www.instagram.com/accounts/emailsignup/" target="_blank"
+          rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <a class="pea-social" href="https://www.facebook.com/r.php" target="_blank" rel="noopener noreferrer"
+          aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <path
+              d="M15.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H9.6v3h2.6V21" />
+          </svg>
+        </a>
+      </div>
+
+      <button class="navbar-toggler order-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse order-2 justify-content-end" id="mainNav">
+        <ul class="navbar-nav gap-md-3 gap-lg-4 py-2 py-md-0">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="food.html">Food</a></li>
+          <li class="nav-item"><a class="nav-link" href="../hangoutPage/hangout.html">Hangout</a></li>
+          <li class="nav-item"><a class="nav-link" href="../activitiesPage/activities.html">Activities</a></li>
+          <li class="nav-item"><a class="nav-link" href="../contactPage/contact.html">Contact and FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pea-panel">
+    <div class="container-xxl px-3 px-md-4 pb-5">
+
+      <header class="food-header text-center">
+        <a href="../index.html" class="d-inline-block">
+          <img src="../images/logo.png" class="pea-logo img-fluid" alt="PEA – Places to Explore Around">
+        </a>
+        <h1 class="food-title">10 Must-Try Casual Eats in Dublin City Centre</h1>
+        <p class="food-intro">Your ultimate Dublin City Centre foodie checklist — tried, tested, and totally worth the
+          hype.</p>
+      </header>
+
+      <section class="filter-wrapper" aria-label="Filter restaurants">
+        <div class="filter-header">
+          <h2>Find Your Perfect Restaurant</h2>
+          <div class="search-box">
+            <label for="searchInput" class="visually-hidden">Search restaurants</label>
+            <input type="text" id="searchInput" placeholder="Search restaurants or keywords...">
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"
+                stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-4-4" />
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="filter-controls">
+          <div class="filter-group">
+            <span class="filter-label">Category</span>
+            <div class="category-buttons" id="categoryButtons">
+              <button type="button" class="cat-btn active" data-category="All">All</button>
+              <button type="button" class="cat-btn" data-category="Asian">Asian</button>
+              <button type="button" class="cat-btn" data-category="Brazilian">Brazilian</button>
+              <button type="button" class="cat-btn" data-category="Spanish">Spanish</button>
+              <button type="button" class="cat-btn" data-category="Irish">Irish</button>
+              <button type="button" class="cat-btn" data-category="Dessert">Dessert</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="priceSelect" class="filter-label">Max budget per person</label>
+            <div class="price-input-wrapper">
+              <select id="priceSelect">
+                <option value="all">Any Budget</option>
+                <option value="10">Under &euro;10</option>
+                <option value="25">Under &euro;25</option>
+                <option value="50">Under &euro;50</option>
+                <option value="80">Under &euro;80</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-info">
+          <span aria-live="polite">Showing <strong id="visibleCount">0</strong> of <span id="totalCount">0</span>
+            restaurants</span>
+          <button type="button" id="resetFilters" class="reset-btn">Reset filters</button>
+        </div>
+      </section>
+
+      <!-- Cards (filled by food.js) -->
+      <section class="cards-grid" id="cardsGrid"></section>
+
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">🍽️</div>
+        <h3>No matching restaurant found</h3>
+        <p>Try adjusting your budget, category filter, or search keywords.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="pea-footer">
+    <p>From street food to fine dining — helping you find your next favourite meal.</p>
+  </footer>
+
+  <script src="../js/bootstrap.bundle.min.js"></script>
+  <script src="./food.js"></script>
+</body>
+
+</html>
