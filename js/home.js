@@ -1,4 +1,3 @@
-// PEA homepage – location picker
 (function () {
 	"use strict";
 
@@ -21,7 +20,7 @@
 			}
 		});
 
-		// Pass the chosen city on to the Food / Hangout / Activities pages
+		// send the city to the other pages
 		cards.forEach(function (card) {
 			card.href = card.dataset.page + "?area=" + encodeURIComponent(area);
 		});
@@ -30,7 +29,7 @@
 			try {
 				localStorage.setItem(STORAGE_KEY, area);
 			} catch (e) {
-				/* storage unavailable */
+				// nothing
 			}
 		}
 	}
@@ -42,13 +41,12 @@
 		}
 	});
 
-	// Restore the last choice, if it is still a valid option.
-	// Otherwise fall back to whichever item is marked "active" in the HTML.
+	// get the city that was saved before
 	var saved = null;
 	try {
 		saved = localStorage.getItem(STORAGE_KEY);
 	} catch (e) {
-		/* ignore */
+		// nothing
 	}
 	var valid = Array.prototype.some.call(items, function (i) {
 		return i.dataset.area === saved;

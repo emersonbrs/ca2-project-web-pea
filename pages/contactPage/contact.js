@@ -2,23 +2,19 @@ document.addEventListener('DOMContentLoaded', () => {
     initContactForm();
 });
 
-// ==========================================
-// Contact Form Validation + Formspree submit
-// ==========================================
+// contact form
 function initContactForm() {
     const contactForm = document.getElementById('contactForm');
 
-    // Exit early if the contact form isn't on this page
+    // if theres no form stop here
     if (!contactForm) return;
 
-    const successMsg = document.getElementById('successMessage');
+    const successModalEl = document.getElementById('successMessage');
+    const successModal = successModalEl ? new bootstrap.Modal(successModalEl) : null;
     const submitBtn = contactForm.querySelector('button[type="submit"]');
 
-    // The error <small> elements in the HTML, one per validated field
+    // ids of the error messages
     const errorIds = ['nameError', 'emailError', 'phoneError', 'queryError', 'messageError'];
-
-    // Hide the success message until the form has actually been sent
-    if (successMsg) successMsg.style.display = 'none';
 
     function showError(elementId, message) {
         const errorEl = document.getElementById(elementId);
@@ -36,30 +32,29 @@ function initContactForm() {
                 el.style.display = 'none';
             }
         });
-        if (successMsg) successMsg.style.display = 'none';
     }
 
     contactForm.addEventListener('submit', async function (e) {
-        // Stop the browser's normal submit; we validate first
+        // dont send the form yet
         e.preventDefault();
         clearErrors();
 
         let isValid = true;
 
-        // Get form field values
+        // get the values
         const name = document.getElementById('name').value.trim();
         const email = document.getElementById('email').value.trim();
         const phone = document.getElementById('phone').value.trim();
         const queryType = document.getElementById('queryType').value;
         const message = document.getElementById('message').value.trim();
 
-        // Validate Name
+        // name
         if (!name) {
             showError('nameError', 'Name is required.');
             isValid = false;
         }
 
-        // Validate Email
+        // email
         const emailRegex = /^\S+@\S+\.\S+$/;
         if (!email) {
             showError('emailError', 'Email is required.');
@@ -69,7 +64,7 @@ function initContactForm() {
             isValid = false;
         }
 
-        // Validate Phone: starts with 0, 9-10 digits total, no spaces or hyphens
+        // phone has to start with 0 and have 9 or 10 numbers
         const phoneRegex = /^0\d{8,9}$/;
         if (!phone) {
             showError('phoneError', 'Phone number is required.');
@@ -79,13 +74,13 @@ function initContactForm() {
             isValid = false;
         }
 
-        // Validate Query Type
+        // query type
         if (!queryType) {
             showError('queryError', 'Please select a query type.');
             isValid = false;
         }
 
-        // Validate Message length
+        // message
         if (!message) {
             showError('messageError', 'Message is required.');
             isValid = false;
@@ -96,7 +91,7 @@ function initContactForm() {
 
         if (!isValid) return;
 
-        // All checks passed: send to Formspree (the form's action URL)
+        // everything ok, send it to formspree
         if (submitBtn) submitBtn.disabled = true;
         try {
             const response = await fetch(contactForm.action, {
@@ -106,7 +101,7 @@ function initContactForm() {
             });
 
             if (response.ok) {
-                if (successMsg) successMsg.style.display = 'block';
+                if (successModal) successModal.show();
                 contactForm.reset();
             } else {
                 showError('messageError', 'Sorry, something went wrong sending your message. Please try again.');

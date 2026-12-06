@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact and FAQs – PEA Places to Explore Around</title>
-  <link href="../css/bootstrap.min.css" rel="stylesheet">
-  <link href="../css/home.css" rel="stylesheet">
+  <link href="../../css/bootstrap.min.css" rel="stylesheet">
+  <link href="../../css/home.css" rel="stylesheet">
   <link href="./contact.css" rel="stylesheet">
 </head>
 
@@ -41,7 +41,7 @@
 
       <div class="collapse navbar-collapse order-2 justify-content-end" id="mainNav">
         <ul class="navbar-nav gap-md-3 gap-lg-4 py-2 py-md-0">
-          <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="../foodPage/food.html">Food</a></li>
           <li class="nav-item"><a class="nav-link" href="../hangoutPage/hangout.html">Hangout</a></li>
           <li class="nav-item"><a class="nav-link" href="../activitiesPage/activities.html">Activities</a></li>
@@ -56,8 +56,8 @@
     <div class="container-xxl px-3 px-md-4 pb-5">
 
       <header class="page-header text-center">
-        <a href="../index.html" class="d-inline-block">
-          <img src="../images/logo.png" class="pea-logo img-fluid" alt="PEA – Places to Explore Around">
+        <a href="../../index.html" class="d-inline-block">
+          <img src="../../images/logo.png" class="pea-logo img-fluid" alt="PEA – Places to Explore Around">
         </a>
         <h1 class="page-title">Contact and FAQs</h1>
         <p class="page-intro">Got a question or a place we should add? Check the FAQs or send us a message.</p>
@@ -69,8 +69,17 @@
           <form id="contactForm" class="contact-card" action="https://formspree.io/f/xbggenpv" method="POST" novalidate>
             <h2 id="contactTitle">Contact Us</h2>
 
-            <div id="successMessage" class="success-message" role="alert">
-              Thank you! Your message has been successfully sent.
+            <div id="successMessage" class="modal fade success-modal" tabindex="-1"
+              aria-labelledby="successTitle" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                  <div class="modal-body text-center">
+                    <h2 id="successTitle" class="success-title">Thank you!</h2>
+                    <p>Your message has been successfully sent.</p>
+                    <button type="button" class="submit-btn" data-bs-dismiss="modal">Close</button>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="row g-3">
@@ -179,7 +188,7 @@
     <p>&copy; PEA – Places to Explore Around. All rights reserved.</p>
   </footer>
 
-  <script src="../js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/bootstrap.bundle.min.js"></script>
   <script src="contact.js" defer></script>
 </body>
 

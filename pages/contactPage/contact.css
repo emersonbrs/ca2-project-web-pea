@@ -1,4 +1,4 @@
-/* Header */
+/* heeader */
 .page-header {
 	padding-top: 1.75rem;
 	padding-bottom: 1.5rem;
@@ -19,7 +19,7 @@
 	font-size: 1.1rem;
 }
 
-/* Cards */
+/* cards */
 .contact-card,
 .faq-card {
 	height: 100%;
@@ -45,7 +45,7 @@
 	color: var(--pea-green);
 }
 
-/* Form */
+/* form */
 .field label {
 	display: block;
 	margin-bottom: 0.35rem;
@@ -92,14 +92,23 @@
 	display: none;
 }
 
-.success-message {
-	display: none;
-	margin-bottom: 1.25rem;
-	padding: 0.8rem 1.25rem;
-	border-radius: 999px;
-	background: var(--pea-green);
-	color: #fff;
+.success-modal .modal-content {
+	border: 0;
+	border-radius: var(--pea-radius);
+	padding: 1.5rem 1rem;
+}
+.success-modal .success-title {
+	margin: 0 0 0.5rem;
+	font-size: 1.6rem;
 	font-weight: 700;
+	text-transform: uppercase;
+	color: var(--pea-green);
+}
+.success-modal p {
+	margin-bottom: 1rem;
+}
+.success-modal .submit-btn {
+	margin-top: 0;
 }
 
 .submit-btn {
@@ -125,7 +134,7 @@
 	outline-offset: 3px;
 }
 
-/* FAQ */
+/* fAQ */
 .faq-list {
 	--bs-accordion-bg: transparent;
 	--bs-accordion-color: #fff;
@@ -149,7 +158,7 @@
 	opacity: 0.85;
 }
 
-/* Footer */
+/* footer */
 .pea-footer {
 	background: var(--pea-black);
 	color: #fff;

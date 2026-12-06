@@ -1,25 +1,25 @@
-/* ---------- Header (same as Food / Activities) ---------- */
-.page-header {
+/* header */
+.food-header {
 	padding-top: 1.75rem;
 	padding-bottom: 1.5rem;
 }
-.page-header .pea-logo {
+.food-header .pea-logo {
 	width: 260px;
 }
-.page-title {
+
+.food-title {
 	margin-top: 1.25rem;
 	font-size: clamp(1.6rem, 4vw, 2.6rem);
 	font-weight: 700;
 	text-transform: uppercase;
 	line-height: 1.1;
 }
-.page-intro {
+.food-intro {
 	max-width: 620px;
 	margin: 0.75rem auto 0;
 	font-size: 1.1rem;
 }
 
-/* ---------- Filter panel (black pill style, like the location button) ---------- */
 .filter-wrapper {
 	background: var(--pea-black);
 	color: #fff;
@@ -164,100 +164,106 @@
 	color: #fff;
 }
 
-/* ---------- Notes (heads-up + "only Dublin" message) ---------- */
-.hg-note {
-	background: var(--pea-black);
-	color: #fff;
-	border-radius: 1.5rem;
-	padding: 1rem 1.5rem;
-	margin: 1.5rem 0 0;
-}
-.hg-note p {
-	margin: 0;
-}
-.hg-note strong {
-	color: var(--pea-green);
-	text-transform: uppercase;
-}
-.hg-note[hidden] {
-	display: none;
+/* cards */
+.cards-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 1.5rem;
 }
 
-/* ---------- Section title ---------- */
-.hg-section-title {
-	font-size: 1.6rem;
-	font-weight: 700;
-	text-transform: uppercase;
-	margin: 2rem 0 1rem;
-}
-
-/* ---------- Place cards ---------- */
-.hg-card {
-	height: 100%;
+.restaurant-card {
 	display: flex;
 	flex-direction: column;
 	background: #fff;
-	border-radius: 1.75rem;
-	padding: 1.5rem;
-	border: 3px solid transparent;
-	transition:
-		transform 0.2s ease,
-		border-color 0.2s ease;
-}
-.hg-card:hover {
-	transform: translateY(-4px);
-	border-color: var(--pea-green);
+	border-radius: var(--pea-radius);
+	overflow: hidden;
 }
 
-.hg-card h3 {
-	font-size: 1.3rem;
-	font-weight: 700;
-	text-transform: uppercase;
-	margin: 0 0 0.6rem;
+.card-image {
+	position: relative;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	background: #e9cfb0;
 }
-.hg-num {
-	display: inline-grid;
-	place-items: center;
-	width: 2.1rem;
-	height: 2.1rem;
-	margin-right: 0.4rem;
-	border-radius: 50%;
-	background: var(--pea-green);
-	color: #fff;
-	font-size: 1rem;
-	vertical-align: middle;
+.card-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.4s ease;
+}
+.restaurant-card:hover .card-image img {
+	transform: scale(1.04);
 }
 
-.tags {
-	list-style: none;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.4rem;
-	padding: 0;
-	margin: 0 0 0.9rem;
-}
-.tags li {
-	background: var(--pea-peach);
+.card-badge {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	background: var(--pea-black);
+	color: var(--pea-green);
+	padding: 0.3rem 0.9rem;
 	border-radius: 999px;
-	padding: 0.15rem 0.8rem;
 	font-size: 0.8rem;
 	font-weight: 700;
 	text-transform: uppercase;
 }
 
-.hg-card p {
-	margin-bottom: 0.75rem;
+.card-content {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	padding: 1.25rem 1.5rem 1.5rem;
 }
-.hg-card .meta {
-	margin: auto 0 0; /* pushes cost/hours to the bottom of the card */
-	padding-top: 0.75rem;
-	border-top: 2px dashed #e9cfb0;
-	font-size: 0.9rem;
-	color: var(--pea-green-dark);
+.card-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 0.75rem;
+	margin-bottom: 0.6rem;
+}
+.card-header h3 {
+	margin: 0;
+	font-size: 1.2rem;
 	font-weight: 700;
+	text-transform: uppercase;
+	line-height: 1.2;
+}
+.rating {
+	background: var(--pea-black);
+	color: #fff;
+	padding: 0.2rem 0.65rem;
+	border-radius: 999px;
+	font-size: 0.85rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+.description {
+	flex: 1;
+	font-size: 0.95rem;
+	color: #444;
+	margin-bottom: 1rem;
 }
 
-/* ---------- Empty state ---------- */
+.card-footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.75rem;
+	padding-top: 0.9rem;
+	border-top: 2px solid var(--pea-peach);
+	font-size: 0.88rem;
+}
+.address {
+	color: #555;
+	max-width: 62%;
+}
+.price {
+	font-weight: 700;
+	color: var(--pea-green-dark);
+	white-space: nowrap;
+}
+
 .empty-state {
 	text-align: center;
 	padding: 3.5rem 1.25rem;
@@ -281,7 +287,7 @@
 	opacity: 0.8;
 }
 
-/* ---------- Footer ---------- */
+/* footer */
 .pea-footer {
 	background: var(--pea-black);
 	color: #fff;
@@ -293,6 +299,7 @@
 	margin: 0;
 }
 
+/* responsive screens */
 @media (max-width: 575.98px) {
 	.filter-wrapper {
 		padding: 1.5rem 1.25rem;
@@ -301,20 +308,18 @@
 	.search-box {
 		max-width: 100%;
 	}
-}
-
-@media (max-width: 575.98px) {
-	.hg-card {
-		padding: 1.25rem;
+	.card-footer {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.address {
+		max-width: 100%;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.hg-card,
+	.card-image img,
 	.cat-btn {
 		transition: none;
-	}
-	.hg-card:hover {
-		transform: none;
 	}
 }

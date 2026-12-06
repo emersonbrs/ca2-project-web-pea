@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PEA – Places to Explore Around</title>
+  <title>PEA - Places to Explore Around</title>
   <link href="css/bootstrap.min.css" rel="stylesheet">
   <link href="css/home.css" rel="stylesheet">
 </head>
 
 <body>
 
-  <!-- Top bar -->
+  <!-- top bar -->
   <nav class="navbar navbar-dark navbar-expand-md pea-nav">
     <div class="container-fluid px-3 px-md-4">
       <div class="d-flex align-items-center gap-3 order-0">
@@ -43,23 +43,24 @@
       <div class="collapse navbar-collapse order-2 justify-content-end" id="mainNav">
         <ul class="navbar-nav gap-md-3 gap-lg-4 py-2 py-md-0">
           <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="foodPage/food.html">Food</a></li>
-          <li class="nav-item"><a class="nav-link" href="hangoutPage/hangout.html">Hangout</a></li>
-          <li class="nav-item"><a class="nav-link" href="activitiesPage/activities.html">Activities</a></li>
-          <li class="nav-item"><a class="nav-link" href="contactPage/contact.html">Contact and FAQs</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/foodPage/food.html">Food</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/hangoutPage/hangout.html">Hangout</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/activitiesPage/activities.html">Activities</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/aboutPage/about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/contactPage/contact.html">Contact and FAQs</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Main panel -->
+  <!-- main panel -->
   <main class="pea-panel">
     <div class="container-xxl px-3 px-md-4 pb-5">
 
       <header class="row align-items-center pea-header">
         <div class="col-12 col-lg-4 order-lg-2 text-center">
           <a href="index.html" class="d-inline-block">
-            <img src="images/logo.png" class="pea-logo img-fluid" alt="PEA – Places to Explore Around">
+            <img src="images/logo.png" class="pea-logo img-fluid" alt="PEA - Places to Explore Around">
           </a>
         </div>
 
@@ -98,23 +99,47 @@
         </div>
       </header>
 
-      <!-- Three destinations -->
+      <!-- three destinations -->
       <section class="row g-3 g-md-4 pea-cards" aria-label="Explore">
         <div class="col-12 col-md-4">
-          <a href="foodPage/food.html" class="pea-card" data-page="foodPage/food.html" aria-label="Explore food">
-            <img src="images/food.jpg" alt="Hands sharing a fresh salad at a table">
+          <a href="pages/foodPage/food.html" class="pea-card" data-page="pages/foodPage/food.html" aria-label="Explore food">
+            <span class="pea-card-inner">
+              <span class="pea-card-face pea-card-front">
+                <img src="images/food.jpg" alt="Hands sharing a fresh salad at a table">
+              </span>
+              <span class="pea-card-face pea-card-back" aria-hidden="true">
+                <img src="images/food.jpg" alt="">
+                <span class="pea-card-title">Food</span>
+              </span>
+            </span>
           </a>
         </div>
         <div class="col-12 col-md-4">
-          <a href="hangoutPage/hangout.html" class="pea-card" data-page="hangoutPage/hangout.html"
+          <a href="pages/hangoutPage/hangout.html" class="pea-card" data-page="pages/hangoutPage/hangout.html"
             aria-label="Find places to hang out">
-            <img src="images/hangout.jpg" alt="Friends sharing a picnic in a sunny park">
+            <span class="pea-card-inner">
+              <span class="pea-card-face pea-card-front">
+                <img src="images/hangout.jpg" alt="Friends sharing a picnic in a sunny park">
+              </span>
+              <span class="pea-card-face pea-card-back" aria-hidden="true">
+                <img src="images/hangout.jpg" alt="">
+                <span class="pea-card-title">Hangout</span>
+              </span>
+            </span>
           </a>
         </div>
         <div class="col-12 col-md-4">
-          <a href="activitiesPage/activities.html" class="pea-card" data-page="activitiesPage/activities.html"
+          <a href="pages/activitiesPage/activities.html" class="pea-card" data-page="pages/activitiesPage/activities.html"
             aria-label="Browse activities">
-            <img src="images/activities.jpg" alt="Smiling water skier splashing across a lake">
+            <span class="pea-card-inner">
+              <span class="pea-card-face pea-card-front">
+                <img src="images/activities.jpg" alt="Smiling water skier splashing across a lake">
+              </span>
+              <span class="pea-card-face pea-card-back" aria-hidden="true">
+                <img src="images/activities.jpg" alt="">
+                <span class="pea-card-title">Activities</span>
+              </span>
+            </span>
           </a>
         </div>
       </section>
